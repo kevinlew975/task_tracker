@@ -9,32 +9,83 @@ import json
 # task_tracker add "Buy groceries"
 # Output: Task added successfully (ID: 1)
 
-data_dict = {
-            "1": {
-                "description" : "",
-                "status" : "",
-                "createdAt" : "",
-                "updatedAt" : ""
-            },
-            "2": {
-                "description" : "asdf",
-                "status" : "asdf",
-                "createdAt" : "asdf",
-                "updatedAt" : "asdf"
+data_dict = { "1" :
+                {"description" : "yep",
+                 "status": "",
+                 "createdAt": "",
+                 "updatedAt": ""
+                }     
             }
-}
+
+
+#capture data from argument; start with just add
 if len(sys.argv) <= 1:
     print('please add input')
     sys.exit(0)
 
 if sys.argv[1] == "add":
     if len(sys.argv) >= 2:
-        data = sys.argv[2]
-        print(data)
+        data_dict.update({((len(data_dict) + 1)) : {"description" : sys.argv[2],
+                                                    "status" : "To Do", 
+                                                    "createdAt" : "", 
+                                                    "updatedAt": ""}})
     else:
         print ('please add an object')
         sys.exit(0)
 
-json_data = json.loads(data)
+if sys.argv[1] == "update":
+    if len(sys.argv) == 4:
+        data_dict[sys.argv[2]]['description'] = sys.argv[3]
+    else:
+        print('wrong number of args to update')
+        sys.exit(0)
+
+if sys.argv[1] == "delete":
+    if len(sys.argv) == 3:
+        data_dict.pop(sys.argv[2])
+    else:
+        print('wrong number of args to delete')
+        sys.exit(0)
+
+if sys.argv[1] == "mark-in-progess":
+    if len(sys.argv) == 3:
+        data_dict[sys.argv[1]]['status'] = "In Progress"
+    else:
+        print('wrong number of args to mark in progress')
+        sys.exit(0)
+
+if sys.argv[1] == "mark-done":
+    if len(sys.argv) == 3:
+        data_dict[sys.argv[1]]['status'] = "Done"
+    else:
+        print('wrong number of args to mark done')
+        sys.exit(0)
+
+if sys.argv[1] == "list" and len(sys.argv) == 2:
+    print(data_dict)
+
+if sys.argv[1] == "list" and sys.argv[2] == 'done':
+    done_dict = {}
+    for item in data_dict:
+        if item['status'] == 'done':
+            done_dict.update({item : item['description']})
+    print(done_dict)
+
+if sys.argv[1] == "list" and sys.argv[2] == 'todo':
+    todo_dict = {}
+    for item in data_dict:
+        if item['status'] == "To Do":
+            todo_dict.udpate({item: item['description']})
+    print(todo_dict)
+
+if sys.argv[1] == "list" and sys.argv[2] == "in-progress":
+    inprog_dict = {}
+    for item in data_dict:
+        if item['status'] == 'In Progress':
+            inprog_dict.update({item : item['description']})
+    print(inprog_dict)
+
+
+print(data_dict)
 
 #make changes to json
