@@ -10,16 +10,15 @@ import subprocess
 # task_tracker add "Buy groceries"
 # Output: Task added successfully (ID: 1)
 does_exist = False
-data_dict = {}
+
 if os.path.exists('data.json'):
     does_exist = True
     with open("data.json", "r", encoding="utf-8") as f:
-        x = json.loads(f)
-        print(type(x))
-        data_dict = json.loads(f)
-        print('here')
-if does_exist:
-    rm_json = subprocess.run(['rm', 'data.json'])
+        data_dict = json.load(f)
+        rm_json = subprocess.run(['rm', 'data.json'])
+
+if not does_exist:
+    data_dict = {}
 
 #capture data from argument; start with just add
 if len(sys.argv) <= 1:
@@ -95,5 +94,5 @@ if sys.argv[1] == "list" and sys.argv[2] == "in-progress":
 
 #push to json
 with open("data.json", "w", encoding="utf-8") as f:
-    json.dump(data_dict, f, indent=4, sort_keys=True, ensure_ascii=False)
+    json.dump(data_dict, f)
 
