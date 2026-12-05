@@ -9,13 +9,12 @@ import json
 # task_tracker add "Buy groceries"
 # Output: Task added successfully (ID: 1)
 
-data_dict = { "1" :
-                {"description" : "yep",
-                 "status": "",
-                 "createdAt": "",
-                 "updatedAt": ""
-                }     
-            }
+
+if os.path.exists('data.json'):
+    with open("data.json", "r", encoding="utf-8") as file:
+        data_dict = json.load(file)
+else:
+    data_dict = {}
 
 
 #capture data from argument; start with just add
@@ -25,10 +24,15 @@ if len(sys.argv) <= 1:
 
 if sys.argv[1] == "add":
     if len(sys.argv) >= 2:
-        data_dict.update({((len(data_dict) + 1)) : {"description" : sys.argv[2],
-                                                    "status" : "To Do", 
-                                                    "createdAt" : "", 
-                                                    "updatedAt": ""}})
+        if len(data_dict) < 1:
+            position = 1
+        else:
+            position = len(data_dict) + 1
+        data_dict.update({((position)) : {"description" : sys.argv[2],
+                                        "status" : "To Do", 
+                                        "createdAt" : "", 
+                                        "updatedAt": ""}})
+
     else:
         print ('please add an object')
         sys.exit(0)
@@ -84,6 +88,15 @@ if sys.argv[1] == "list" and sys.argv[2] == "in-progress":
         if item['status'] == 'In Progress':
             inprog_dict.update({item : item['description']})
     print(inprog_dict)
+
+#push to json
+with open("data.json", "w", encoding="utf-8"):
+    json.dump(data_dict, f, indent=4, sort_keys=True, ensure_ascii=False)
+
+
+
+
+
 
 
 print(data_dict)
