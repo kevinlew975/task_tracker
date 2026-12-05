@@ -1,6 +1,7 @@
 import sys
 import os
 import json
+import subprocess
 
 # Task Tracker to gain python proficiency without AI
 #get input from user
@@ -8,14 +9,17 @@ import json
 # Adding a new task
 # task_tracker add "Buy groceries"
 # Output: Task added successfully (ID: 1)
-
-
+does_exist = False
+data_dict = {}
 if os.path.exists('data.json'):
-    with open("data.json", "r", encoding="utf-8") as file:
-        data_dict = json.load(file)
-else:
-    data_dict = {}
-
+    does_exist = True
+    with open("data.json", "r", encoding="utf-8") as f:
+        x = json.loads(f)
+        print(type(x))
+        data_dict = json.loads(f)
+        print('here')
+if does_exist:
+    rm_json = subprocess.run(['rm', 'data.json'])
 
 #capture data from argument; start with just add
 if len(sys.argv) <= 1:
@@ -90,15 +94,6 @@ if sys.argv[1] == "list" and sys.argv[2] == "in-progress":
     print(inprog_dict)
 
 #push to json
-with open("data.json", "w", encoding="utf-8"):
+with open("data.json", "w", encoding="utf-8") as f:
     json.dump(data_dict, f, indent=4, sort_keys=True, ensure_ascii=False)
 
-
-
-
-
-
-
-print(data_dict)
-
-#make changes to json
